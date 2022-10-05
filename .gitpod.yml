@@ -23,6 +23,10 @@ tasks:
   - name: Getting Started
     init: |
       echo 'alias admin-watch="APP_URL=http://localhost:8000 composer run watch:admin"' >> ~/.bashrc
+    command: |
+      echo "Hey!. Your environment is starting soon. You can see the progress in the Shopware Terminal"
+      echo "If you want to run the Admin Watch, just use the Terminal alias: admin-watch"
+      echo "Happy Coding!"
 
 ports:
   - name: Shopware
