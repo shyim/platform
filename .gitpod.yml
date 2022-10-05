@@ -1,7 +1,7 @@
 tasks:
   - name: Shopware
     init: |
-      docker run -d --name=mysql -p 127.0.0.1:3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:8 || true
+      docker run -d --name=mysql -p 127.0.0.1:3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:8
       sudo apt update
 
       # Needed to improve performance in Symfony CLI
@@ -24,9 +24,9 @@ tasks:
     init: |
       echo 'alias admin-watch="APP_URL=http://localhost:8000 composer run watch:admin"' >> ~/.bashrc
     command: |
-      echo "Hey!. Your environment is starting soon. You can see the progress in the Shopware Terminal"
-      echo "If you want to run the Admin Watch, just use the Terminal alias: admin-watch"
-      echo "Happy Coding!"
+      echo 'Hey!. Your environment is starting soon. You can see the progress in the Shopware Terminal'
+      echo 'If you want to run the Admin Watch, just use the Terminal alias: admin-watch'
+      echo 'Happy Coding!'
 
 ports:
   - name: Shopware
