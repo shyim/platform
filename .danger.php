@@ -10,7 +10,7 @@ use Danger\Rule\Condition;
 use Danger\Rule\DisallowRepeatedCommits;
 use Danger\Struct\Gitlab\File as GitlabFile;
 
-return (new Config())
+return (new Config(    ))
     ->useThreadOn(Config::REPORT_LEVEL_WARNING)
     ->useRule(new DisallowRepeatedCommits)
     ->useRule(function (Context $context) {
