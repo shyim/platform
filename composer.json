@@ -37,7 +37,8 @@
             "bamarni/composer-bin-plugin": true,
             "composer/package-versions-deprecated": true,
             "phpstan/extension-installer": true,
-            "cweagans/composer-patches": true
+            "cweagans/composer-patches": true,
+            "symfony/runtime": true
         }
     },
     "require": {
@@ -130,6 +131,7 @@
         "symfony/property-info": "~5.4.0",
         "symfony/proxy-manager-bridge": "~5.4.0",
         "symfony/psr-http-message-bridge": "2.1.0",
+        "symfony/runtime": "~5.4",
         "symfony/rate-limiter": "~5.4.0",
         "symfony/routing": "~5.4.0",
         "symfony/security-core": "~5.4.0",
