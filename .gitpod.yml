@@ -1,5 +1,5 @@
 image:
-  file: .gitpod.Dockerfile
+  file: friendsofshopware/gitpod-shopware-workspace:latest
 
 tasks:
   - name: Shopware
@@ -11,8 +11,10 @@ tasks:
       composer config --global github-oauth.github.com $(printf '%s\n' host=github.com | gp credential-helper get | sort | head -2 | tail -1 | sed 's;password=;;')
       composer install
       ./bin/console system:setup -n --database-url "mysql://root:root@127.0.0.1:3306/shopware" --app-url "$(gp url 8000)" --app-env dev
+
       # Setup Trusted Proxies
-      echo "TRUSTED_PROXIES=192.168.0.0/16" >> .env
+      echo "framework:" > config/packages/framework.yaml
+      echo "  trusted_proxies: '192.168.0.0/16'" >> config/packages/framework.yaml
       composer run setup
       
       ./bin/console framework:demodata --products 300 -e prod
