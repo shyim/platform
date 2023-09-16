@@ -1,5 +1,5 @@
 image:
-  file: friendsofshopware/gitpod-shopware-workspace:latest
+  file: .gitpod.Dockerfile
 
 tasks:
   - name: Shopware
