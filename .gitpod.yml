@@ -12,6 +12,8 @@ tasks:
       composer install
       ./bin/console system:setup -n --database-url "mysql://root:root@127.0.0.1:3306/shopware" --app-url "$(gp url 8000)" --app-env dev
 
+      mkdir -p config/packages
+
       # Setup Trusted Proxies
       echo "framework:" > config/packages/framework.yaml
       echo "  trusted_proxies: '192.168.0.0/16'" >> config/packages/framework.yaml
