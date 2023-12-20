@@ -196,9 +196,9 @@ const baseConfig = ({ pluginPath, pluginFilepath }) => ({
                 return {
                     minimizer: [
                         new TerserPlugin({
+                            minify: TerserPlugin.swcMinify,
                             terserOptions: {
-                                warnings: false,
-                                output: 6,
+                                compress: true,
                                 sourceMap: useSourceMap,
                             },
                             parallel: true,
