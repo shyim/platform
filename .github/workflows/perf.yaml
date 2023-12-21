@@ -1,0 +1,45 @@
+name: Perf test
+
+on:
+    push:
+
+jobs:
+    perf:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                config:
+                    - webpack.config.js
+                    - webpack.old.js
+        steps:
+            -   name: Clone platform
+                uses: actions/checkout@v4
+
+            -   uses: actions/setup-node@v3
+                with:
+                    node-version: 20
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.2'
+
+
+            -   name: Install Composer
+                run: |
+                    composer install --no-interaction --no-scripts
+
+            -   name: Dump bundles
+                run: php bin/console bundle:dump
+
+            -   name: Install NPM deps
+                working-directory: src/Administration/Resources/app/administration
+                run: npm install
+
+
+            -   name: Run admin build
+                working-directory: src/Administration/Resources/app/administration
+                run: node node_modules/.bin/webpack --config ${{ matrix.config }}
+                env:
+                    PROJECT_ROOT: ${{ github.workspace }}
+                    SHOPWARE_ADMIN_SKIP_SOURCEMAP_GENERATION: 1
