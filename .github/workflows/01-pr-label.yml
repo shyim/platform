@@ -4,10 +4,6 @@ on:
     types:
       - opened
 
-permissions:
-  pull-requests:
-    write: true
-
 jobs:
   label:
     runs-on: ubuntu-latest
